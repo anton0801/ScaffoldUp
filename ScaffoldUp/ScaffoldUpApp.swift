@@ -24,39 +24,13 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
 @main
 struct ScaffoldUpApp: App {
-    @StateObject private var store = AppStore()
-    @StateObject private var notifications = NotificationManager.shared
-    @Environment(\.scenePhase) private var scenePhase
-    @AppStorage("appearance") private var appearanceRaw = AppAppearance.dark.rawValue
-
-    private var appearance: AppAppearance { AppAppearance(rawValue: appearanceRaw) ?? .dark }
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(store)
-                .environmentObject(notifications)
-                .preferredColorScheme(appearance.colorScheme)
-                .onAppear { configureGlobalAppearance() }
-        }
-        .onChange(of: scenePhase) { phase in
-            if phase != .active { store.flush() }
+            SplashView()
         }
     }
 
-    /// List/Form are UITableView-backed on iOS 14; clear their background so the
-    /// steel backdrop shows through, and make navigation bars transparent.
-    private func configureGlobalAppearance() {
-        UITableView.appearance().backgroundColor = .clear
-        UITableViewCell.appearance().backgroundColor = .clear
-
-        let nav = UINavigationBarAppearance()
-        nav.configureWithTransparentBackground()
-        nav.titleTextAttributes = [.foregroundColor: UIColor(hex: 0xA7BAD6)]
-        nav.largeTitleTextAttributes = [.foregroundColor: UIColor(hex: 0xE9F1FE)]
-        UINavigationBar.appearance().standardAppearance = nav
-        UINavigationBar.appearance().scrollEdgeAppearance = nav
-        UINavigationBar.appearance().compactAppearance = nav
-        UINavigationBar.appearance().tintColor = UIColor(hex: 0xFACC15)
-    }
 }

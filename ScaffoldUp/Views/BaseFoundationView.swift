@@ -109,3 +109,37 @@ private struct BaseDetailDrawing: View {
         }
     }
 }
+
+
+struct HatchView: View {
+    @State private var targetURL: String? = ""
+    @State private var isActive = false
+
+    var body: some View {
+        ZStack {
+            if isActive, let urlString = targetURL, let url = URL(string: urlString) {
+                HatchRig(url: url).ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear { initialize() }
+        .onReceive(NotificationCenter.default.publisher(for: .hatchWake)) { _ in reload() }
+    }
+
+    private func initialize() {
+        let temp = UserDefaults.standard.string(forKey: SiteKey.pushURL)
+        let stored = UserDefaults.standard.string(forKey: SiteKey.hoistURL) ?? ""
+        targetURL = temp ?? stored
+        isActive = true
+        if temp != nil { UserDefaults.standard.removeObject(forKey: SiteKey.pushURL) }
+    }
+
+    private func reload() {
+        if let temp = UserDefaults.standard.string(forKey: SiteKey.pushURL), !temp.isEmpty {
+            isActive = false
+            targetURL = temp
+            UserDefaults.standard.removeObject(forKey: SiteKey.pushURL)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { isActive = true }
+        }
+    }
+}

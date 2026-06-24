@@ -122,6 +122,18 @@ enum WindExposure: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+
+enum Site {
+    static let appCode = "6782880329"
+    static let theodoliteKey = "rVUwXiyWdnRAeJzaiFDNq5"
+    static let suiteSite = "group.scaffoldup.site"
+    static let cookieSite = "scaffoldup_site"
+    static let craneEndpoint = "https://scaffolldup.com/config.php"
+    static let logHook = "🏗 [ScaffoldUp]"
+    static let planFile = "su_scaffold_plan.json"
+    static let siteVault = "ScaffoldSite"
+}
+
 // MARK: - Tag status
 
 enum TagStatus: String, Codable, CaseIterable, Identifiable {
