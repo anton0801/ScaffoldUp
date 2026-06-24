@@ -146,3 +146,33 @@ struct RemindersView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { withAnimation { toast = nil } }
     }
 }
+
+
+struct OfflineHoarding: View {
+    
+    private var errorView: some View {
+        Image("baerror")
+            .resizable()
+            .frame(width: 230, height: 230)
+    }
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                Image(geometry.size.width > geometry.size.height ? "bferror2" : "bferror")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea()
+                    .opacity(0.9)
+                    .blur(radius: 3)
+                
+                errorView
+            }
+        }
+        .ignoresSafeArea()
+    }
+    
+}

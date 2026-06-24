@@ -132,3 +132,63 @@ private struct AnchorGridView: View {
         }
     }
 }
+
+
+struct ConsentHoarding: View {
+    let gaffer: Gaffer
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+
+                Image(geometry.size.width > geometry.size.height ? "bf2" : "bf")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea()
+                    .opacity(0.95)
+
+                VStack(spacing: 12) {
+                    Spacer()
+                    Text("ALLOW NOTIFICATIONS ABOUT BONUSES AND PROMOS")
+                        .font(.system(size: 23, weight: .black, design: .rounded))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 12)
+                        .multilineTextAlignment(.center)
+                    Text("STAY TUNED WITH BEST OFFERS FROM OUR CASINO")
+                        .font(.system(size: 15, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white.opacity(0.7))
+                        .padding(.horizontal, 12)
+                        .multilineTextAlignment(.center)
+                    actionButtons
+                }
+                .padding(.bottom, 24)
+            }
+        }
+        .ignoresSafeArea()
+        .preferredColorScheme(.dark)
+    }
+    
+    private var actionButtons: some View {
+        VStack(spacing: 12) {
+            Button {
+                gaffer.acceptConsent()
+            } label: {
+                Image("bff")
+                    .resizable()
+                    .frame(width: 300, height: 55)
+            }
+
+            Button {
+                gaffer.skipConsent()
+            } label: {
+                Text("SKIP")
+                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                    .foregroundColor(.white.opacity(0.7))
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+
+}
