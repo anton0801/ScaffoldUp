@@ -148,6 +148,8 @@ struct SplashView: View {
 
                     // ---- Layer 3: logo + title + igniting tag ----
                     VStack(spacing: 16) {
+                        Spacer()
+                        
                         ZStack {
                             RoundedRectangle(cornerRadius: 18)
                                 .stroke(Theme.tube, lineWidth: 3)
@@ -169,8 +171,11 @@ struct SplashView: View {
                         }
                         .scaleEffect(showLogo ? (exiting ? 1.5 : 1) : 0.4)
                         .opacity(showLogo ? (exiting ? 0 : 1) : 0)
+                        
+                        Spacer()
 
                         VStack(spacing: 5) {
+                            
                             Text("SCAFFOLD UP")
                                 .font(.system(size: 31, weight: .heavy, design: .rounded))
                                 .foregroundColor(.white)
@@ -181,6 +186,8 @@ struct SplashView: View {
                         }
                         .opacity(showLogo ? (exiting ? 0 : 1) : 0)
                         .offset(y: showLogo ? 0 : 18)
+                        
+                        Spacer()
                     }
                 }
                 .onAppear { start() }
