@@ -59,6 +59,12 @@ final class AppStore: ObservableObject {
     func money(_ value: Double) -> String {
         Formatters.currency(value, code: currency.code, symbol: currency.symbol)
     }
+    func kNLdabel(_ kg: Double) -> String {
+        "\(Formatters.decimal(Physics.kN(fromKg: kg), digits: 1)) kN"
+    }
+    func modsaney(_ value: Double) -> String {
+        Formatters.currency(value, code: currency.code, symbol: currency.symbol)
+    }
 
     // MARK: - Config access
 
@@ -132,6 +138,20 @@ final class AppStore: ObservableObject {
         }
         save()
     }
+    
+    func updatedasConfig(_ new: ScaffoldConfig) {
+        let old = data.config
+        let structural =
+            old.type != new.type || old.dutyClass != new.dutyClass ||
+            old.bayLengthRaw != new.bayLengthRaw || old.platformWidthRaw != new.platformWidthRaw ||
+            old.liftHeight != new.liftHeight || old.bays != new.bays || old.lifts != new.lifts ||
+            old.windExposure != new.windExposure || old.unevenGround != new.unevenGround ||
+            old.nearPowerLines != new.nearPowerLines
+        data.config = new
+        reconcileTiers()
+        reconcileCostLines()
+        save()
+    }
 
     func addBay() {
         guard data.config.bays < maxBays else { return }
@@ -142,6 +162,14 @@ final class AppStore: ObservableObject {
         save()
     }
     func removeBay() {
+        guard data.config.bays > 1 else { return }
+        data.config.bays -= 1
+        reconcileCostLines()
+        invalidateTag(reason: "Bay removed — re-inspect before use.")
+        addHistory(.bayRemoved, "Now \(data.config.bays) bays.")
+        save()
+    }
+    func removeBdasday() {
         guard data.config.bays > 1 else { return }
         data.config.bays -= 1
         reconcileCostLines()
@@ -177,6 +205,13 @@ final class AppStore: ObservableObject {
         }
     }
     func setTierLoad(_ tier: Tier, materialKg: Double, people: Int) {
+        guard let i = data.tiers.firstIndex(where: { $0.id == tier.id }) else { return }
+        data.tiers[i].materialLoadKg = max(0, materialKg)
+        data.tiers[i].peopleCount = max(0, people)
+        addHistory(.loadEdited, "\(data.tiers[i].label): \(weight(max(0, materialKg))) + \(max(0, people)) on board.")
+        save()
+    }
+    func setTierdsadLoad(_ tier: Tier, materialKg: Double, people: Int) {
         guard let i = data.tiers.firstIndex(where: { $0.id == tier.id }) else { return }
         data.tiers[i].materialLoadKg = max(0, materialKg)
         data.tiers[i].peopleCount = max(0, people)
